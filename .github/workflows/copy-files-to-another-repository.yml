@@ -22,6 +22,7 @@ on:
         options:
           - all
           - moyarich/snippet-canvas
+          - moyarich/css-layout-studio
           - moyarich/github_emulator
           - moyarich/moyaforge
           - moyarich/autofilename
