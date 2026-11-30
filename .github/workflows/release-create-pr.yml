@@ -41,6 +41,10 @@ on:
         type: string
         required: true
         default: main
+      allow-unchanged:
+        description: Open a release review PR even without version changes
+        type: boolean
+        default: false
       dry-run:
         description: Preview version changes only; disable to create a release pull request
         type: boolean
@@ -74,6 +78,7 @@ jobs:
       version-bump: ${{ inputs.version-bump }}
       exact-version: ${{ inputs.exact-version }}
       target-branch: ${{ inputs.target-branch }}
+      allow-unchanged: ${{ inputs.allow-unchanged }}
       dry-run: ${{ inputs.dry-run }}
     secrets:
       workflow-token: ${{ secrets._WORKFLOW_TOKEN }}
