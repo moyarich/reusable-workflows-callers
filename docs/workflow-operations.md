@@ -28,13 +28,13 @@ In the GitHub Actions sidebar, use these names to distinguish the release operat
 | **Release: Create or Update GitHub Drafts (no PR)** | Create or refresh GitHub release drafts without opening a PR. |
 | **Release: Draft or Publish Directly (no PR)** | Release existing or resolved versions directly; publishing requires disabling draft and dry-run. |
 
-For a review-first release, start with [Release: Create Pull Request (review versions)](../.github/workflows/prepare-release-pr.yml). If package versions already match and no files need changing, no PR is opened; use the direct release workflow to release an existing version instead.
+For a review-first release, start with [Release: Create Pull Request (review versions)](../.github/workflows/release-create-pr.yml). If package versions already match and no files need changing, no PR is opened; use the direct release workflow to release an existing version instead.
 
 ### Important defaults
 
 | Setting                                    | Behavior                                                                                                                                                   |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prepare-release-pr.yml` version selection | `auto` (default) resolves the initial or next version; `package-json` uses declared versions, `bump` applies the selected SemVer increment, and `exact` uses the requested version  |
+| `release-create-pr.yml` version selection | `auto` (default) resolves the initial or next version; `package-json` uses declared versions, `bump` applies the selected SemVer increment, and `exact` uses the requested version  |
 | Workspace Tools CLI source                 | Migrated callers use `checkout:upstream;branch:main`, not `checkout:current`, since this template does not contain Workspace Tools                         |
 | `check-dist.yml`                           | Opt-in for projects committing build output; it fails with gitignored package `dist/` directories until you track the output or use an artifact-only check |
 | `npm run pack:check`                       | Dry-runs packaging for every npm workspace; narrow the selection if needed                                                                                 |
