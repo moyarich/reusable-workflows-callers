@@ -1,4 +1,8 @@
-name: Prepare Release PR
+name: 'Release: Create Pull Request (review versions)'
+
+run-name: >-
+  Create release PR · ${{ inputs.package }} · ${{ inputs.version-mode }} ·
+  ${{ inputs.dry-run && 'preview only' || 'open PR' }}
 
 on:
   workflow_dispatch:
@@ -38,7 +42,7 @@ on:
         required: true
         default: main
       dry-run:
-        description: Preview without opening a PR
+        description: Preview version changes only; disable to create a release pull request
         type: boolean
         required: true
         default: true
