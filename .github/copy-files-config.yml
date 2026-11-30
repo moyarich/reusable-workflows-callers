@@ -10,7 +10,6 @@ source:
     - "delete-release-tag.yml"
     - "history-cleanup.yml"
     - "pages.yml"
-    - "prepare-release-pr.yml"
     - "publish*.yml"
     - "release*.yml"
     - "reset-release.yml"
