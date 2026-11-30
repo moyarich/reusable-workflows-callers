@@ -39,6 +39,7 @@ profiles:
     include: [publish-browser-extension.yml]
 repositories:
   - name: moyarich/snippet-canvas
+  - name: moyarich/css-layout-studio
   - name: moyarich/github_emulator
   - name: moyarich/moyaforge
     profiles: [npm]
