@@ -1,7 +1,7 @@
 name: 'Release: Create Pull Request (review versions)'
 
 run-name: >-
-  Create release PR · ${{ inputs.package }} · ${{ inputs.version-mode }} ·
+  Release Create PR · ${{ inputs.package }} · ${{ inputs.version-mode }} ·
   ${{ inputs.dry-run && 'preview only' || 'open PR' }}
 
 on:
