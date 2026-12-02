@@ -34,6 +34,7 @@ on:
           - moyarich/vscode-act-runner-local
           - moyarich/dev-toolkit
           - moyarich/vscode-dev-toolkit
+          - moyarich/css-custom-properties
           - moyarich/css-color-parser
           - moyarich/vscode-dependency-links
           - moyarich/vue-webview-vite
