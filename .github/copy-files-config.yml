@@ -97,8 +97,6 @@ repositories:
     profiles: [vscode]
   - name: moyarich/pointer-bubble
     profiles: [npm]
-  - name: moyarich/css-modules-kit
-    profiles: [npm]
   - name: moyarich/vite-github-actions
     profiles: [npm]
   - name: moyarich/vite-package-bin
