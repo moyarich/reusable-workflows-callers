@@ -37,16 +37,17 @@ on:
           - all
           - packages/example
       version-mode:
-        description: Version mode
+        description: Version mode (auto resolves from merged PRs since the last release)
         required: true
-        default: bump
+        default: auto
         type: choice
         options:
+          - auto
           - bump
           - package-json
           - exact
       version-bump:
-        description: Version bump
+        description: Version bump (only used in bump mode)
         required: true
         default: patch
         type: choice
@@ -64,7 +65,7 @@ on:
         default: ""
         type: string
       changed-packages-only:
-        description: Skip unchanged tagged packages when drafting all
+        description: Skip unchanged tagged packages in explicit version modes when drafting all
         required: true
         default: true
         type: boolean
