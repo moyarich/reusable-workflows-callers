@@ -1,4 +1,4 @@
-name: Reset Release
+name: "Release Recovery / Reset"
 
 run-name: >-
   Reset release · ${{ inputs.package }} · dry-run=${{ inputs.dry-run }}

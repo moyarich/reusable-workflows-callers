@@ -1,4 +1,4 @@
-name: 'Release: Create Drafts from Merged Release PR'
+name: "Release Internal / Approved PR"
 
 on:
   pull_request:
