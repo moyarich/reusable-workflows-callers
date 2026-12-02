@@ -1,4 +1,4 @@
-name: "Release Internal / Sync Packages"
+name: "Sync / Workflow Packages"
 
 on:
   workflow_dispatch:
@@ -27,7 +27,7 @@ on:
       - .github/workflows/publish-npm.yml
       - .github/workflows/release-recovery-restore.yml
       - .github/workflows/release-recovery-reset.yml
-      - .github/workflows/release-internal-sync-packages.yml
+      - .github/workflows/sync-workflow-packages.yml
 
 permissions: {}
 

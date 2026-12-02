@@ -11,6 +11,7 @@ source:
     - "pages.yml"
     - "publish*.yml"
     - "release*.yml"
+    - "sync-workflow-packages.yml"
     - "upgrade-dependencies.yml"
   ignore:
     - "copy-files-to-another-repository.yml"
@@ -44,10 +45,10 @@ repositories:
     profiles: [vscode]
   - name: moyarich/workspace-tools
     profiles: [npm]
-    # Package options are maintained by release-internal-sync-packages.yml.
+    # Package options are maintained by sync-workflow-packages.yml.
     # Retain local workspace/app manifest triggers when copying this caller.
     overrides:
-      .github/workflows/release-internal-sync-packages.yml:
+      .github/workflows/sync-workflow-packages.yml:
         on:
           push:
             paths:
@@ -60,7 +61,7 @@ repositories:
               - .github/workflows/publish-npm.yml
               - .github/workflows/release-recovery-restore.yml
               - .github/workflows/release-recovery-reset.yml
-              - .github/workflows/release-internal-sync-packages.yml
+              - .github/workflows/sync-workflow-packages.yml
   - name: moyarich/css-expand-collapse
     profiles: [npm]
   - name: moyarich/console

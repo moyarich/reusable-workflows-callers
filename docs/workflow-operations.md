@@ -29,7 +29,7 @@ In the GitHub Actions sidebar, choose the workflow by its purpose. These are ind
 | **Publish / npm** | Publish prepared npm packages to selected registries and finalize releases after successful publication. |
 | **Publish / VS Code** or **Publish / Browser Extension** | Publish extension artifacts to the appropriate stores. |
 | **Release Internal / Approved PR** | Process merged preparation PRs automatically or replay by number. |
-| **Release Internal / Sync Packages** | Maintain package selectors. |
+| **Sync / Workflow Packages** | Maintain package selectors. |
 | **Release Recovery / ...** | Reset, restore, delete or manage tags when needed. |
 
 Use Prepare Files PR when a version change requires review. If manifests already contain the intended version, use Package Assets directly. Publish npm only when distributing packages. For GitHub-only releases, Package Assets retains `draft: false`.
