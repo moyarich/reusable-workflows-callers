@@ -5,6 +5,8 @@ run-name: >-
   'changed' }}
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       show-input-summary:
@@ -117,7 +119,7 @@ jobs:
       before-sha: ${{ github.event.before || '' }}
       after-sha: ${{ github.sha }}
       target-branch: ${{ github.ref_name }}
-      version-mode: ${{ github.event_name == 'workflow_dispatch' && inputs.version-mode || '' }}
+      version-mode: ${{ github.event_name == 'workflow_dispatch' && inputs.version-mode || 'auto' }}
       version-bump: ${{ github.event_name == 'workflow_dispatch' && inputs.version-bump || '' }}
       exact-version: ${{ github.event_name == 'workflow_dispatch' && inputs.exact-version || '' }}
 
