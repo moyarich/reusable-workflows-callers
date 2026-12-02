@@ -1,4 +1,4 @@
-name: Publish browser extension
+name: "Publish / Browser Extension"
 
 run-name: >-
   Browser extension · ${{ inputs.package }} · ${{ inputs.registry }} · dry-run=${{ inputs.dry-run }}

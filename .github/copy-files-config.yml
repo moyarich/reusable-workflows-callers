@@ -1,20 +1,17 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/moyarich/reusable-workflows/main/actions/copy-files-to-another-repository/config.schema.json
 # Destination repositories must explicitly opt in. Selected workflows are copied
-# whether or not they already exist. No deletions are propagated.
+# whether or not they already exist. Obsolete filenames are retired by the shared copier when replacements are selected.
 source:
   repository: moyarich/reusable-workflows-callers
   directory: .github/workflows
   allow:
     - "ci_*.yml"
     - "ci.yml"
-    - "delete-release-tag.yml"
     - "history-cleanup.yml"
     - "pages.yml"
     - "publish*.yml"
     - "release*.yml"
-    - "reset-release.yml"
-    - "restore-release.yml"
-    - "sync-release-package-choices.yml"
+    - "sync-workflow-packages.yml"
     - "upgrade-dependencies.yml"
   ignore:
     - "copy-files-to-another-repository.yml"
@@ -31,9 +28,9 @@ defaults:
   exclude: ["publish*.yml", "ci_npm-package-lint.yml"]
 profiles:
   npm:
-    include: [publish.yml, ci_npm-package-lint.yml]
+    include: [publish-npm.yml, ci_npm-package-lint.yml]
   vscode:
-    include: [publish-vscode-vsx.yml]
+    include: [publish-vscode.yml]
   browser:
     include: [publish-browser-extension.yml]
 repositories:
@@ -48,10 +45,10 @@ repositories:
     profiles: [vscode]
   - name: moyarich/workspace-tools
     profiles: [npm]
-    # Package options are maintained by sync-release-package-choices.yml.
+    # Package options are maintained by sync-workflow-packages.yml.
     # Retain local workspace/app manifest triggers when copying this caller.
     overrides:
-      .github/workflows/sync-release-package-choices.yml:
+      .github/workflows/sync-workflow-packages.yml:
         on:
           push:
             paths:
@@ -59,12 +56,12 @@ repositories:
               - packages/**/package.json
               - apps/**/package.json
               - .github/workflows/check-dist.yml
-              - .github/workflows/release.yml
-              - .github/workflows/release-draft.yml
-              - .github/workflows/publish.yml
-              - .github/workflows/restore-release.yml
-              - .github/workflows/reset-release.yml
-              - .github/workflows/sync-release-package-choices.yml
+              - .github/workflows/release-package-assets.yml
+              - .github/workflows/release-drafter-auto.yml
+              - .github/workflows/publish-npm.yml
+              - .github/workflows/release-recovery-restore.yml
+              - .github/workflows/release-recovery-reset.yml
+              - .github/workflows/sync-workflow-packages.yml
   - name: moyarich/css-expand-collapse
     profiles: [npm]
   - name: moyarich/console
@@ -74,7 +71,7 @@ repositories:
     # JotebookSync is a root-level VS Code extension, not an npm workspace.
     exclude: []
     overrides:
-      .github/workflows/release-draft.yml:
+      .github/workflows/release-drafter-auto.yml:
         on:
           workflow_dispatch:
             inputs:

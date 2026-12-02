@@ -1,4 +1,4 @@
-name: Publish VS Code extension
+name: "Publish / VS Code"
 
 run-name: >-
   VSIX · ${{ inputs.package }} · ${{ inputs.registry }} · dry-run=${{ inputs.dry-run
