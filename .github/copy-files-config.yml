@@ -91,6 +91,7 @@ repositories:
   - name: moyarich/vscode-dev-toolkit
     profiles: [vscode]
   - name: moyarich/css-color-parser
+    profiles: [npm]
   - name: moyarich/vscode-dependency-links
     profiles: [vscode]
   - name: moyarich/vue-webview-vite
