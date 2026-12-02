@@ -1,4 +1,4 @@
-name: Restore Release
+name: "Release Recovery / Restore"
 
 run-name: >-
   Restore release · ${{ inputs.package }} · ${{ inputs.restore-source }} · dry-run=${{
