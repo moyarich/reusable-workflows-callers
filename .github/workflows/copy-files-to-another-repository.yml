@@ -64,7 +64,7 @@ on:
           - publish-npm.yml
           - publish-vscode.yml
           - release-drafter-auto.yml
-          - release-internal-approved-pr.yml
+          - release-drafter-on-pr-merge.yml
           - sync-workflow-packages.yml
           - release-package-assets.yml
           - release-prepare-files-pr.yml

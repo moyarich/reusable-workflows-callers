@@ -23,12 +23,12 @@ In the GitHub Actions sidebar, choose the workflow by its purpose. These are ind
 
 | Workflow | Purpose |
 | --- | --- |
-| **Release / Auto Drafter** | Automatically maintain release notes and drafts on main; manual preview is also available. |
+| **Release / Drafter Auto** | Automatically maintain release notes and drafts on main; manual preview is also available. |
 | **Release / Prepare Files PR** | Review version, manifest and lockfile changes before release. |
 | **Release / Package Assets** | Resolve versions, validate packages, prepare tags and GitHub releases; retain the draft/finalized choice. |
 | **Publish / npm** | Publish prepared npm packages to selected registries and finalize releases after successful publication. |
 | **Publish / VS Code** or **Publish / Browser Extension** | Publish extension artifacts to the appropriate stores. |
-| **Release Internal / Approved PR** | Process merged preparation PRs automatically or replay by number. |
+| **Release / Drafter on PR Merge** | Process merged preparation PRs automatically or replay by number. |
 | **Sync / Workflow Packages** | Maintain package selectors. |
 | **Release Recovery / ...** | Reset, restore, delete or manage tags when needed. |
 
@@ -91,7 +91,7 @@ The job commits [the generated inventory](workflow-consumers.md) and prints the 
 
 ## Approved preparation PR releases
 
-The `release-internal-approved-pr.yml` caller runs automatically after a same-repository `release/prepare-*` PR is merged into `main`. It also supports **Run workflow** with `pr-number` to validate and replay a previously merged preparation PR. For manual runs, `dry-run` defaults to **true**, previewing GitHub Release drafts without writing them; select `false` only when ready to create or update drafts. Automatic merged-PR runs use `dry-run: false`.
+The `release-drafter-on-pr-merge.yml` caller runs automatically after a same-repository `release/prepare-*` PR is merged into `main`. It also supports **Run workflow** with `pr-number` to validate and replay a previously merged preparation PR. For manual runs, `dry-run` defaults to **true**, previewing GitHub Release drafts without writing them; select `false` only when ready to create or update drafts. Automatic merged-PR runs use `dry-run: false`.
 
 The **Approved release inputs** job validates the merged PR and writes a GitHub Actions job summary with the PR number, title, source branch, merge SHA, reusable workflow, and effective dry-run mode. The reusable workflow is [`reusable_release-approved.yml`](https://github.com/moyarich/reusable-workflows/blob/main/.github/workflows/reusable_release-approved.yml). Reset/restore callers use the upstream bulk workflows, which in turn invoke `reusable_release-reset.yml` and `reusable_release-restore.yml`.
 
