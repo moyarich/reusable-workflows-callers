@@ -12,7 +12,7 @@ on:
         type: boolean
         default: true
       # Keep this list synchronized with the central configuration in
-      # moyarich/reusable-workflows/.github/copy-files-config.yml.
+      # .github/copy-files-config.yml.
       # workflow_dispatch choice options are static; GitHub does not support dynamic choices.
       repository:
         description: Copy to all configured destinations, or select one repository
@@ -73,6 +73,10 @@ on:
           - restore-release.yml
           - sync-release-package-choices.yml
           - upgrade-dependencies.yml
+      delete-files:
+        description: JSON array of exact destination-relative file paths to remove
+        type: string
+        default: '[]'
       dry-run:
         description: Preview changes without writing to destination repositories
         type: boolean
@@ -111,6 +115,7 @@ jobs:
     with:
       repository: ${{ inputs.repository }}
       workflow: ${{ inputs.workflow }}
+      delete-files: ${{ inputs.delete-files }}
       dry-run: ${{ inputs.dry-run }}
       mode: ${{ inputs.mode }}
     secrets:
