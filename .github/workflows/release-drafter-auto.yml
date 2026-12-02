@@ -1,8 +1,14 @@
 name: "Release / Drafter Auto"
 
 run-name: >-
-  Release draft · ${{ github.event_name == 'workflow_dispatch' && inputs.package ||
-  'changed' }}
+  Release draft · ${{ github.event_name == 'workflow_dispatch' &&
+  (inputs.dry-run && 'Preview' || 'Update') || 'Push' }} ·
+  ${{ github.event_name == 'workflow_dispatch' &&
+  (inputs.package == 'all' && 'all packages' || inputs.package) || 'changed packages' }} ·
+  ${{ github.event_name == 'workflow_dispatch' &&
+  (inputs.version-mode == 'exact' && format('exact {0}', inputs.exact-version) ||
+  inputs.version-mode == 'bump' && format('bump {0}', inputs.version-bump) ||
+  inputs.version-mode) || 'auto' }}
 
 on:
   push:
