@@ -90,6 +90,8 @@ repositories:
     profiles: [npm]
   - name: moyarich/vscode-dev-toolkit
     profiles: [vscode]
+  - name: moyarich/css-custom-properties
+    profiles: [npm]
   - name: moyarich/css-color-parser
     profiles: [npm]
   - name: moyarich/vscode-dependency-links
