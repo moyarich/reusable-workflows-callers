@@ -27,7 +27,7 @@ on:
         type: string
         default: "0.1.0"
       version-bump:
-        description: "SemVer increment for auto/bump; Changesets supports stable patch, minor and major."
+        description: "SemVer increment for auto/bump."
         type: choice
         options: [patch, minor, major, prepatch, preminor, premajor, prerelease]
         required: true
@@ -36,17 +36,12 @@ on:
         description: "Explicit target version; required when version-mode is exact."
         type: string
         default: ""
-      release-engine:
-        description: "native (default) or changesets (opt-in stable release planning and changelog generation)."
-        type: choice
-        options: [native, changesets]
-        default: native
       changesets-state:
         description: "Optional Changesets JSON with verified published versions, approved targets, pending exclusions or reviewed notes. No credentials."
         type: string
         default: ""
       changelog:
-        description: "Generate release notes from existing Unreleased, reviewed and dependency notes, without Git commit notes. Requires stable Changesets mode."
+        description: "Generate release notes from existing Unreleased, reviewed and dependency notes, without Git commit notes. Requires stable auto/bump mode."
         type: boolean
         default: false
       changelog-from-git:
@@ -99,7 +94,6 @@ jobs:
       initial-version: ${{ inputs.initial-version }}
       version-bump: ${{ inputs.version-bump }}
       exact-version: ${{ inputs.exact-version }}
-      release-engine: ${{ inputs.release-engine }}
       changesets-state: ${{ inputs.changesets-state }}
       changelog: ${{ inputs.changelog }}
       changelog-from-git: ${{ inputs.changelog-from-git }}
