@@ -45,6 +45,35 @@ Use Prepare Files PR when a version change requires review. If manifests already
 
 For reproducible releases, pin a published Workspace Tools CLI version or immutable commit rather than a moving branch.
 
+### Changesets and optional release notes
+
+The **Release / Prepare Files PR** dispatch form forwards the following options to the upstream reusable workflow:
+
+| Input | Default | Purpose |
+| --- | --- | --- |
+| release-engine | native | Choose native or changesets stable release planning |
+| changesets-state | empty | Optional verified publication state and reviewed notes JSON |
+| changelog | false | Finalize existing Unreleased, reviewed and dependency notes |
+| changelog-from-git | false | Include package-scoped Git commit notes; implies changelog |
+| changelog-output | file | file, stdout (Markdown) or json (structured notes) |
+
+Example settings for a preview without writing physical changelogs:
+
+```yaml
+package: all
+release-engine: changesets
+version-mode: auto
+changelog-from-git: true
+changelog-output: json
+dry-run: true
+```
+
+Choose file to prepare physical CHANGELOG.md files, or stdout/json to leave those files unchanged. Non-file modes return proposed notes in the job summary and prepared-release-notes artifact; json includes structured notes and rendered Markdown. The prepared-release-manifest artifact is independent. Dry-run still prepares changes locally in the disposable runner but never opens a PR. Set dry-run to false to create a review PR. Generated notes are not automatically transferred to release drafts by this caller.
+
+The changelog options require stable Changesets auto/bump mode. Full Git history and matching published tags are needed for Git-derived notes. Newly generated headings use the UTC preparation date. Use verified state JSON for confirmed unpublished packages (null) or approved targets; do not include credentials. The input summary excludes the state JSON from its displayed parameter list.
+
+**Rollout dependency:** [Workspace Tools #158](https://github.com/moyarich/workspace-tools/pull/158) and [Reusable Workflows #371](https://github.com/moyarich/reusable-workflows/pull/371) must land on main before this caller can be activated or distributed, because it references the upstream reusable workflow at main. Keep native defaults for existing consumers. See the [upstream release preparation guide](https://github.com/moyarich/reusable-workflows/blob/main/docs/release-preparation.md).
+
 ## Updating callers across repositories
 
 The copy dispatcher in this repository runs **manually**. Merging changes to this template does **not** automatically synchronize other repositories.
