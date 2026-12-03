@@ -20,15 +20,10 @@ on:
         type: boolean
         default: true
       workspace-tools-source:
-        description: Workspace Tools CLI source for package discovery
-        type: choice
-        required: true
-        default: auto
-        options:
-          - auto
-          - checkout:current
-          - checkout:upstream;branch:main
-          - registry:npm:latest
+        description: "Optional override: registry:npm:<version>, checkout:current, or checkout:upstream;branch:<ref>. Blank uses the workflow revision."
+        type: string
+        required: false
+        default: ""
       include-root-package:
         description: Also draft releases for the root package (such as a VS Code extension)
         type: boolean
@@ -113,7 +108,7 @@ jobs:
       use-workspaces: true
       include-root-package: ${{ github.event_name == 'workflow_dispatch' && inputs.include-root-package == true }}
       require-publish-config: false
-      workspace-tools-source: ${{ inputs.workspace-tools-source || 'auto' }}
+      workspace-tools-source: ${{ inputs.workspace-tools-source }}
 
   select-packages:
     name: Select packages for drafting
