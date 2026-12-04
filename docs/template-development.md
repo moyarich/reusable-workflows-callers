@@ -9,7 +9,7 @@ Use this guide to customize and test a repository created from the template.
 | Path                   | Role                                                        |
 | ---------------------- | ----------------------------------------------------------- |
 | `packages/example/`    | Buildable TypeScript library with Vitest tests              |
-| `apps/playground/`     | Vite + React app consuming the example library              |
+| `apps/playground/`     | MoyaForge documentation and example playground              |
 | `.github/workflows/`   | Thin CI, release, publish, and maintenance workflow callers |
 | `eslint.config.mjs`    | Shared ESLint flat configuration and Prettier compatibility |
 | `tsconfig.json`        | Shared TypeScript defaults                                  |
@@ -33,6 +33,12 @@ To adapt this template:
 3. Give each workspace its own applicable `build`, `typecheck`, and `test` scripts.
 4. Keep shared logic in packages and application examples in playgrounds.
 5. Configure registry publishing only for packages you actually intend to release.
+
+## Documentation site
+
+GitHub Pages builds the private workspace in `apps/playground`. MoyaForge registers the existing Markdown guides in the repository's `docs/` directory; edit them directly instead of maintaining duplicate pages. Mermaid fences render as diagrams in the site.
+
+The playground uses `@moyarich/moyaforge` for routing and `@moyarich/moyaforge-cli` for installing editable components. To add a registry component, run `npm run ui:add --workspace apps/playground -- code-block` once; commit the generated source and dependency changes. The site does not depend directly on `@moyarich/moyaforge-ui`.
 
 ## Commands
 
