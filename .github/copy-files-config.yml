@@ -25,14 +25,14 @@ destination-directory: .github/workflows
 defaults:
   branch: main
   include: ["*.yml"]
-  exclude: ["publish*.yml", "ci_npm-package-lint.yml"]
+  exclude: ["publish*.yml", "ci_npm-package-lint.yml", "release-extension-assets.yml"]
 profiles:
   npm:
     include: [publish-npm.yml, ci_npm-package-lint.yml]
   vscode:
-    include: [publish-vscode.yml]
+    include: [publish-vscode.yml, release-extension-assets.yml]
   browser:
-    include: [publish-browser-extension.yml]
+    include: [publish-browser-extension.yml, release-extension-assets.yml]
 repositories:
   - name: moyarich/snippet-canvas
   - name: moyarich/css-layout-studio
@@ -104,6 +104,8 @@ repositories:
   - name: moyarich/element-inspector
     profiles: [browser]
   - name: moyarich/zsh-glow
+    profiles: [npm]
+  - name: moyarich/job-application-autofill
     profiles: [npm]
 # Per repository: include, exclude, and overrides are optional.
 # Source allow/ignore defines the candidate boundary. Each layer adjusts the source selection: defaults, then ordered profiles, then repository.

@@ -3,7 +3,7 @@ name: "Release / Package Assets"
 run-name: >-
   Package release · ${{ inputs.package }} · ${{ inputs.selection-source }} ·
   ${{ inputs.selection-source == 'manual' && inputs.version-mode || 'existing versions' }} ·
-  ${{ inputs.draft && 'draft' || 'published' }} · dry-run=${{ inputs.dry-run }}
+  dry-run=${{ inputs.dry-run }}
 
 on:
   workflow_dispatch:
@@ -63,15 +63,8 @@ on:
         type: boolean
         required: true
         default: true
-      draft:
-        description: |
-          Prepare draft GitHub Releases
-          (disable only to explicitly finalize)
-        type: boolean
-        required: true
-        default: true
       dry-run:
-        description: Validate without creating a GitHub Release, tag, or package
+        description: Validate packaging without creating tags or uploading assets
         required: true
         default: true
         type: boolean
@@ -95,7 +88,7 @@ jobs:
       heading: "Workflow inputs"
 
   release:
-    name: Release selected packages
+    name: Prepare canonical package assets
     permissions:
       actions: read
       contents: write
@@ -112,5 +105,4 @@ jobs:
       exact-version: ${{ inputs.exact-version }}
       commit-version-changes: ${{ inputs.commit-version-changes }}
       update-major-tag: ${{ inputs.update-major-tag }}
-      draft: ${{ inputs.draft }}
       dry-run: ${{ inputs.dry-run }}
