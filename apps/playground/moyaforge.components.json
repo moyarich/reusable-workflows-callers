@@ -1,0 +1,13 @@
+{
+  "$schema": "https://moyarich.github.io/moyaforge/schema.json",
+  "aliases": {
+    "components": "@/components",
+    "ui": "@/components/ui",
+    "utils": "@/components/utils",
+    "hooks": "@/components/hooks",
+    "styles": "@/components/styles"
+  },
+  "registries": {
+    "@moyaforge": "https://raw.githubusercontent.com/moyarich/moyaforge/main/registry.json"
+  }
+}
