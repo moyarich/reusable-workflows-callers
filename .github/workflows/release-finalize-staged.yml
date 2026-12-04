@@ -23,3 +23,6 @@ jobs:
     secrets:
       npm-token: ${{ secrets._NPM_TOKEN }}
       custom-registry-token: ${{ secrets._CUSTOM_REGISTRY_TOKEN }}
+      chrome-client-id: ${{ secrets._CHROME_CLIENT_ID }}
+      chrome-client-secret: ${{ secrets._CHROME_CLIENT_SECRET }}
+      chrome-refresh-token: ${{ secrets._CHROME_REFRESH_TOKEN }}
