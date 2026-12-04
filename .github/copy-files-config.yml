@@ -105,6 +105,8 @@ repositories:
     profiles: [browser]
   - name: moyarich/zsh-glow
     profiles: [npm]
+  - name: moyarich/job-application-autofill
+    profiles: [npm]
 # Per repository: include, exclude, and overrides are optional.
 # Source allow/ignore defines the candidate boundary. Each layer adjusts the source selection: defaults, then ordered profiles, then repository.
 # Includes add files and excludes remove them; later layers take precedence.
