@@ -25,14 +25,14 @@ destination-directory: .github/workflows
 defaults:
   branch: main
   include: ["*.yml"]
-  exclude: ["publish*.yml", "ci_npm-package-lint.yml"]
+  exclude: ["publish*.yml", "ci_npm-package-lint.yml", "release-extension-assets.yml"]
 profiles:
   npm:
     include: [publish-npm.yml, ci_npm-package-lint.yml]
   vscode:
-    include: [publish-vscode.yml]
+    include: [publish-vscode.yml, release-extension-assets.yml]
   browser:
-    include: [publish-browser-extension.yml]
+    include: [publish-browser-extension.yml, release-extension-assets.yml]
 repositories:
   - name: moyarich/snippet-canvas
   - name: moyarich/css-layout-studio
