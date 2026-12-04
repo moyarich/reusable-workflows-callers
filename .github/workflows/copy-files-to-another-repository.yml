@@ -63,7 +63,6 @@ on:
           - publish-npm.yml
           - publish-vscode.yml
           - release-drafter-auto.yml
-          - release-drafter-on-pr-merge.yml
           - release-package-assets.yml
           - release-prepare-files-pr.yml
           - release-recovery-delete-tag.yml
