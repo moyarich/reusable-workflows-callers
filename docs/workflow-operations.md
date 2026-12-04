@@ -17,22 +17,74 @@ Check the following for each destination repository:
 - Build paths and generated distribution files
 - Compatibility with upstream publishing workflows
 
-## Choose a release workflow
+## Usage: from draft to published package
 
-In the GitHub Actions sidebar, choose the workflow by its purpose. These are independent operations, not a mandatory sequence.
+Run the workflows in the destination repository, from its **Actions** tab. The recommended npm release sequence is:
 
-| Workflow | Purpose |
-| --- | --- |
-| **Release / Drafter Auto** | Automatically maintain release notes and drafts on main; manual preview is also available. |
-| **Release / Prepare Files PR** | Review version, manifest and lockfile changes before release. |
-| **Release / Package Assets** | Resolve versions, validate packages, prepare tags and GitHub releases; retain the draft/finalized choice. |
-| **Publish / npm** | Publish prepared npm packages to selected registries and finalize releases after successful publication. |
-| **Publish / VS Code** or **Publish / Browser Extension** | Publish extension artifacts to the appropriate stores. |
-| **Release / Drafter on PR Merge** | Process merged preparation PRs automatically or replay by number. |
-| **Sync / Workflow Packages** | Maintain package selectors. |
-| **Release Recovery / ...** | Reset, restore, delete or manage tags when needed. |
+```mermaid
+flowchart TD
+    A["Merge normal changes into main"] --> B["Release / Drafter Auto<br/>Automatic: create or update drafts"]
+    B --> C["Release / Prepare Files PR<br/>Manual: preview, then dry-run: false"]
+    C --> D["Review versions and CHANGELOG.md<br/>Merge preparation PR"]
+    D --> E["Release / Drafter Auto<br/>Automatic: detect merged PR and sync drafts"]
+    E --> F["Review GitHub release drafts"]
+    F --> G["Release / Package Assets<br/>drafts · draft: false · dry-run: true"]
+    G --> H{"Correct packages and versions?"}
+    H -->|No| F
+    H -->|Yes| I["Release / Package Assets<br/>drafts · draft: false · dry-run: false"]
+    I --> J["Published GitHub releases and version tags"]
+    J --> K["Publish / npm<br/>package-json · dry-run: true"]
+    K --> L{"Correct registry publication plan?"}
+    L -->|No| K
+    L -->|Yes| M["Publish / npm<br/>dry-run: false"]
+    M --> N["Verify registry versions"]
+```
 
-Use Prepare Files PR when a version change requires review. If manifests already contain the intended version, use Package Assets directly. Publish npm only when distributing packages. For GitHub-only releases, Package Assets retains `draft: false`.
+Draft releases remain editable and accumulate notes as changes land on main. Merging a release preparation PR synchronizes the approved versions and finalized changelog sections into the matching drafts; subsequent drafting can still update unpublished releases. No PR number is needed for the normal automatic path.
+
+### Workflow inputs and order
+
+| Order | Workflow | Trigger | Key inputs or action |
+| --- | --- | --- | --- |
+| 1 | [Release / Drafter Auto](../.github/workflows/release-drafter-auto.yml) | Automatic push to main | Maintain release drafts while development continues. |
+| 2 | [Release / Prepare Files PR](../.github/workflows/release-prepare-files-pr.yml) | Manual | Choose packages and version mode; preview with `dry-run: true`, then use `false` to open the review PR. |
+| 3 | Review and merge preparation PR | Manual | Review manifests, lockfile and user-facing changelog entries. |
+| 4 | [Release / Drafter Auto](../.github/workflows/release-drafter-auto.yml) | Automatic push after merge | Detect preparation PR, verify approval and synchronize the exact package versions and notes. |
+| 5 | [Release / Package Assets](../.github/workflows/release-package-assets.yml) | Manual | `selection-source: drafts`, `package: all` or one package, `draft: false`, `dry-run: true`. Review, then repeat with `dry-run: false`. |
+| 6 | [Publish / npm](../.github/workflows/publish-npm.yml) | Manual | `version-mode: package-json`, `verify-git-tag: true`, `registry: npm`, `dry-run: true`. Review, then repeat with `dry-run: false`. |
+
+### Finalize existing drafts
+
+Use these inputs for **Release / Package Assets**:
+
+```yaml
+selection-source: drafts
+package: all
+commit-version-changes: false
+update-major-tag: false
+draft: false
+dry-run: true
+```
+
+The draft selection mode finds existing package release drafts, checks their versions against committed manifests, builds and validates packages, and preserves release titles and notes. It skips packages without drafts and rejects stale or ambiguous drafts. Version planning inputs apply only to `selection-source: manual`. Enable major compatibility aliases only if your project uses them.
+
+After a successful preview, dispatch again with `dry-run: false` to create version tags and finalize those drafts. For GitHub-only releases, stop here.
+
+### Publish packages to npm
+
+```yaml
+package: all
+registry: npm
+version-mode: package-json
+verify-git-tag: true
+dry-run: true
+```
+
+Review the preview against the releases just finalized: the npm workflow independently discovers packages and does not inherit the draft selection. Confirm the intended versions, registry and tag verification; use individual package selections if necessary. Then dispatch with `dry-run: false` and verify the published registry versions. Do not disable tag verification to bypass a missing release tag.
+
+### Other workflows
+
+Use **Release / Package Assets** with `selection-source: manual` for deliberate direct release planning outside the draft-first path. **Release / Drafter Auto** also supports manual previews and replay of a merged preparation PR with `pr-number`. Extension publishing, package selector synchronization and release recovery workflows are separate operations, not required steps in an npm release.
 
 ### Important defaults
 
@@ -51,7 +103,6 @@ The **Release / Prepare Files PR** dispatch form forwards the following options 
 
 | Input | Default | Purpose |
 | --- | --- | --- |
-| release-engine | native | Choose native or changesets stable release planning |
 | changesets-state | empty | Optional verified publication state and reviewed notes JSON |
 | changelog | false | Finalize existing Unreleased, reviewed and dependency notes |
 | changelog-from-git | false | Include package-scoped Git commit notes; implies changelog |
@@ -61,18 +112,17 @@ Example settings for a preview without writing physical changelogs:
 
 ```yaml
 package: all
-release-engine: changesets
 version-mode: auto
 changelog-from-git: true
 changelog-output: json
 dry-run: true
 ```
 
-Choose file to prepare physical CHANGELOG.md files, or stdout/json to leave those files unchanged. Non-file modes return proposed notes in the job summary and prepared-release-notes artifact; json includes structured notes and rendered Markdown. The prepared-release-manifest artifact is independent. Dry-run still prepares changes locally in the disposable runner but never opens a PR. Set dry-run to false to create a review PR. Generated notes are not automatically transferred to release drafts by this caller.
+Choose file to prepare physical CHANGELOG.md files, or stdout/json to leave those files unchanged. Non-file modes return proposed notes in the job summary and prepared-release-notes artifact; json includes structured notes and rendered Markdown. The prepared-release-manifest artifact is independent. Dry-run still prepares changes locally in the disposable runner but never opens a PR. Set dry-run to false to create a review PR. Non-file note artifacts are not committed changelogs. After the preparation PR merges, Release / Drafter Auto synchronizes the approved release selection and committed version-specific changelog sections.
 
-The changelog options require stable Changesets auto/bump mode. Full Git history and matching published tags are needed for Git-derived notes. Newly generated headings use the UTC preparation date. Use verified state JSON for confirmed unpublished packages (null) or approved targets; do not include credentials. The input summary excludes the state JSON from its displayed parameter list.
+The changelog options require stable auto/bump mode. Full Git history and matching published tags are needed for Git-derived notes. Newly generated headings use the UTC preparation date. Use verified state JSON for confirmed unpublished packages (null) or approved targets; do not include credentials. The input summary excludes the state JSON from its displayed parameter list.
 
-**Rollout dependency:** [Workspace Tools #158](https://github.com/moyarich/workspace-tools/pull/158) and [Reusable Workflows #371](https://github.com/moyarich/reusable-workflows/pull/371) must land on main before this caller can be activated or distributed, because it references the upstream reusable workflow at main. Keep native defaults for existing consumers. See the [upstream release preparation guide](https://github.com/moyarich/reusable-workflows/blob/main/docs/release-preparation.md).
+See the [upstream release preparation guide](https://github.com/moyarich/reusable-workflows/blob/main/docs/release-preparation.md).
 
 ## Updating callers across repositories
 
@@ -117,12 +167,6 @@ The job commits [the generated inventory](workflow-consumers.md) and prints the 
 - [Template development](template-development.md)
 - [Generated workflow consumer inventory](workflow-consumers.md)
 - [Upstream reusable workflows](https://github.com/moyarich/reusable-workflows)
-
-## Approved preparation PR releases
-
-The `release-drafter-on-pr-merge.yml` caller runs automatically after a same-repository `release/prepare-*` PR is merged into `main`. It also supports **Run workflow** with `pr-number` to validate and replay a previously merged preparation PR. For manual runs, `dry-run` defaults to **true**, previewing GitHub Release drafts without writing them; select `false` only when ready to create or update drafts. Automatic merged-PR runs use `dry-run: false`.
-
-The **Approved release inputs** job validates the merged PR and writes a GitHub Actions job summary with the PR number, title, source branch, merge SHA, reusable workflow, and effective dry-run mode. The reusable workflow is [`reusable_release-approved.yml`](https://github.com/moyarich/reusable-workflows/blob/main/.github/workflows/reusable_release-approved.yml). Reset/restore callers use the upstream bulk workflows, which in turn invoke `reusable_release-reset.yml` and `reusable_release-restore.yml`.
 
 ## GitHub Actions JavaScript runtime versions
 

@@ -43,6 +43,10 @@ Then rename the `@template/*` workspaces, replace the sample code, and review th
 
 See [Template development](docs/template-development.md) for setup, test prerequisites and configuration.
 
+## Usage
+
+For npm packages, follow the [draft-to-publish workflow sequence](docs/workflow-operations.md#usage-from-draft-to-published-package): automatic drafting, preparation PR review, draft finalization, then registry publication. The guide includes a Mermaid flowchart and recommended workflow inputs.
+
 ## Guides
 
 - **[Template development](docs/template-development.md)** — project layout, adapting packages, scripts, testing, and Storybook.
