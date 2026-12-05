@@ -1,0 +1,28 @@
+name: Pin workflow callers
+
+on:
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: Published stable reusable-workflows repository release tag
+        type: string
+        required: true
+      dry-run:
+        description: Preview version changes without opening a PR
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  pin:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: moyarich/reusable-workflows/.github/workflows/reusable_pin-workflow-callers.yml@main
+    with:
+      release-tag: ${{ inputs.release-tag }}
+      dry-run: ${{ inputs.dry-run }}
+    secrets:
+      workflow-token: ${{ secrets._WORKFLOW_TOKEN }}
