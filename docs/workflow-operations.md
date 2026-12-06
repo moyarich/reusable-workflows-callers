@@ -23,10 +23,10 @@ Run the workflows in the destination repository, from its **Actions** tab. The r
 
 ```mermaid
 flowchart TD
-    A["Merge normal changes into main"] --> B["Release / Drafter Auto<br/>Automatic: create or update drafts"]
+    A["Merge normal changes into main"] --> B["Release / Package Draft Auto<br/>Automatic: create or update drafts"]
     B --> C["Release / Prepare Files PR<br/>Manual: preview, then dry-run: false"]
     C --> D["Review versions and CHANGELOG.md<br/>Merge preparation PR"]
-    D --> E["Release / Drafter Auto<br/>Automatic: detect merged PR and sync drafts"]
+    D --> E["Release / Package Draft Auto<br/>Automatic: detect merged PR and sync drafts"]
     E --> F["Review GitHub release drafts"]
     F --> G["Release / Package Assets<br/>drafts · draft: false · dry-run: true"]
     G --> H{"Correct packages and versions?"}
@@ -46,10 +46,10 @@ Draft releases remain editable and accumulate notes as changes land on main. Mer
 
 | Order | Workflow | Trigger | Key inputs or action |
 | --- | --- | --- | --- |
-| 1 | [Release / Drafter Auto](../.github/workflows/release-drafter-auto.yml) | Automatic push to main | Maintain release drafts while development continues. |
+| 1 | [Release / Package Draft Auto](../.github/workflows/release-package-draft-auto.yml) | Automatic push to main | Maintain release drafts while development continues. |
 | 2 | [Release / Prepare Files PR](../.github/workflows/release-prepare-files-pr.yml) | Manual | Choose packages and version mode; preview with `dry-run: true`, then use `false` to open the review PR. |
 | 3 | Review and merge preparation PR | Manual | Review manifests, lockfile and user-facing changelog entries. |
-| 4 | [Release / Drafter Auto](../.github/workflows/release-drafter-auto.yml) | Automatic push after merge | Detect preparation PR, verify approval and synchronize the exact package versions and notes. |
+| 4 | [Release / Package Draft Auto](../.github/workflows/release-package-draft-auto.yml) | Automatic push after merge | Detect preparation PR, verify approval and synchronize the exact package versions and notes. |
 | 5 | [Release / Package Assets](../.github/workflows/release-package-assets.yml) | Manual | `selection-source: drafts`, `package: all` or one package, `draft: false`, `dry-run: true`. Review, then repeat with `dry-run: false`. |
 | 6 | [Publish / npm](../.github/workflows/publish-npm.yml) | Manual | `version-mode: package-json`, `verify-git-tag: true`, `registry: npm`, `dry-run: true`. Review, then repeat with `dry-run: false`. |
 
@@ -84,7 +84,7 @@ Review the preview against the releases just finalized: the npm workflow indepen
 
 ### Other workflows
 
-Use **Release / Package Assets** with `selection-source: manual` for deliberate direct release planning outside the draft-first path. **Release / Drafter Auto** also supports manual previews and replay of a merged preparation PR with `pr-number`. Extension publishing, package selector synchronization and release recovery workflows are separate operations, not required steps in an npm release.
+Use **Release / Package Assets** with `selection-source: manual` for deliberate direct release planning outside the draft-first path. **Release / Package Draft Auto** also supports manual previews and replay of a merged preparation PR with `pr-number`. Extension publishing, package selector synchronization and release recovery workflows are separate operations, not required steps in an npm release.
 
 ### Important defaults
 
@@ -118,7 +118,7 @@ changelog-output: json
 dry-run: true
 ```
 
-Choose file to prepare physical CHANGELOG.md files, or stdout/json to leave those files unchanged. Non-file modes return proposed notes in the job summary and prepared-release-notes artifact; json includes structured notes and rendered Markdown. The prepared-release-manifest artifact is independent. Dry-run still prepares changes locally in the disposable runner but never opens a PR. Set dry-run to false to create a review PR. Non-file note artifacts are not committed changelogs. After the preparation PR merges, Release / Drafter Auto synchronizes the approved release selection and committed version-specific changelog sections.
+Choose file to prepare physical CHANGELOG.md files, or stdout/json to leave those files unchanged. Non-file modes return proposed notes in the job summary and prepared-release-notes artifact; json includes structured notes and rendered Markdown. The prepared-release-manifest artifact is independent. Dry-run still prepares changes locally in the disposable runner but never opens a PR. Set dry-run to false to create a review PR. Non-file note artifacts are not committed changelogs. After the preparation PR merges, Release / Package Draft Auto synchronizes the approved release selection and committed version-specific changelog sections.
 
 The changelog options require stable auto/bump mode. Full Git history and matching published tags are needed for Git-derived notes. Newly generated headings use the UTC preparation date. Use verified state JSON for confirmed unpublished packages (null) or approved targets; do not include credentials. The input summary excludes the state JSON from its displayed parameter list.
 

@@ -57,7 +57,7 @@ repositories:
               - apps/**/package.json
               - .github/workflows/check-dist.yml
               - .github/workflows/release-package-assets.yml
-              - .github/workflows/release-drafter-auto.yml
+              - .github/workflows/release-package-draft-auto.yml
               - .github/workflows/publish-npm.yml
               - .github/workflows/release-recovery-restore.yml
               - .github/workflows/release-recovery-reset.yml
@@ -71,7 +71,7 @@ repositories:
     # JotebookSync is a root-level VS Code extension, not an npm workspace.
     exclude: []
     overrides:
-      .github/workflows/release-drafter-auto.yml:
+      .github/workflows/release-package-draft-auto.yml:
         on:
           workflow_dispatch:
             inputs:
