@@ -36,6 +36,29 @@ profiles:
 repositories:
   - name: moyarich/snippet-canvas
   - name: moyarich/css-layout-studio
+    # Root Vite application, not an apps/playground workspace.
+    overrides:
+      .github/workflows/pages.yml:
+        name: Deploy CSS Layout Studio to GitHub Pages
+        on:
+          push:
+            paths:
+              - src/**
+              - presets/**
+              - vite-plugins/**
+              - public/**
+              - index.html
+              - registry.config.ts
+              - vite.config.ts
+              - tsconfig*.json
+              - .github/workflows/pages.yml
+              - package.json
+              - package-lock.json
+        jobs:
+          pages:
+            with:
+              build-command: npm run build:playground
+              output-directory: dist
   - name: moyarich/github_emulator
   - name: moyarich/moyaforge
     profiles: [npm]
