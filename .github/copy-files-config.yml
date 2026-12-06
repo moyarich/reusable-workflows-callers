@@ -57,7 +57,7 @@ repositories:
         jobs:
           pages:
             with:
-              build-command: npm run build:playground
+              build-command: npm run build
               output-directory: dist
   - name: moyarich/github_emulator
   - name: moyarich/moyaforge
