@@ -44,14 +44,14 @@ Draft releases remain editable and accumulate notes as changes land on main. Mer
 
 ### Workflow inputs and order
 
-| Order | Workflow | Trigger | Key inputs or action |
-| --- | --- | --- | --- |
-| 1 | [Release / Package Draft Auto](../.github/workflows/release-package-draft-auto.yml) | Automatic push to main | Maintain release drafts while development continues. |
-| 2 | [Release / Prepare Files PR](../.github/workflows/release-prepare-files-pr.yml) | Manual | Choose packages and version mode; preview with `dry-run: true`, then use `false` to open the review PR. |
-| 3 | Review and merge preparation PR | Manual | Review manifests, lockfile and user-facing changelog entries. |
-| 4 | [Release / Package Draft Auto](../.github/workflows/release-package-draft-auto.yml) | Automatic push after merge | Detect preparation PR, verify approval and synchronize the exact package versions and notes. |
-| 5 | [Release / Package Assets](../.github/workflows/release-package-assets.yml) | Manual | `selection-source: drafts`, `package: all` or one package, `draft: false`, `dry-run: true`. Review, then repeat with `dry-run: false`. |
-| 6 | [Publish / npm](../.github/workflows/publish-npm.yml) | Manual | `version-mode: package-json`, `verify-git-tag: true`, `registry: npm`, `dry-run: true`. Review, then repeat with `dry-run: false`. |
+| Order | Workflow                                                                            | Trigger                    | Key inputs or action                                                                                                                   |
+| ----- | ----------------------------------------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | [Release / Package Draft Auto](../.github/workflows/release-package-draft-auto.yml) | Automatic push to main     | Maintain release drafts while development continues.                                                                                   |
+| 2     | [Release / Prepare Files PR](../.github/workflows/release-prepare-files-pr.yml)     | Manual                     | Choose packages and version mode; preview with `dry-run: true`, then use `false` to open the review PR.                                |
+| 3     | Review and merge preparation PR                                                     | Manual                     | Review manifests, lockfile and user-facing changelog entries.                                                                          |
+| 4     | [Release / Package Draft Auto](../.github/workflows/release-package-draft-auto.yml) | Automatic push after merge | Detect preparation PR, verify approval and synchronize the exact package versions and notes.                                           |
+| 5     | [Release / Package Assets](../.github/workflows/release-package-assets.yml)         | Manual                     | `selection-source: drafts`, `package: all` or one package, `draft: false`, `dry-run: true`. Review, then repeat with `dry-run: false`. |
+| 6     | [Publish / npm](../.github/workflows/publish-npm.yml)                               | Manual                     | `version-mode: package-json`, `verify-git-tag: true`, `registry: npm`, `dry-run: true`. Review, then repeat with `dry-run: false`.     |
 
 ### Finalize existing drafts
 
@@ -88,12 +88,12 @@ Use **Release / Package Assets** with `selection-source: manual` for deliberate 
 
 ### Important defaults
 
-| Setting                                    | Behavior                                                                                                                                                   |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `release-prepare-files-pr.yml` version selection | `auto` (default) resolves the initial or next version; `package-json` uses declared versions, `bump` applies the selected SemVer increment, and `exact` uses the requested version  |
-| Workspace Tools CLI source                 | Migrated callers use `checkout:upstream;branch:main`, not `checkout:current`, since this template does not contain Workspace Tools                         |
-| `check-dist.yml`                           | Opt-in for projects committing build output; it fails with gitignored package `dist/` directories until you track the output or use an artifact-only check |
-| `npm run pack:check`                       | Dry-runs packaging for every npm workspace; narrow the selection if needed                                                                                 |
+| Setting                                          | Behavior                                                                                                                                                                           |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `release-prepare-files-pr.yml` version selection | `auto` (default) resolves the initial or next version; `package-json` uses declared versions, `bump` applies the selected SemVer increment, and `exact` uses the requested version |
+| Workspace Tools CLI source                       | Migrated callers use `checkout:upstream;branch:main`, not `checkout:current`, since this template does not contain Workspace Tools                                                 |
+| `check-dist.yml`                                 | Opt-in for projects committing build output; it fails with gitignored package `dist/` directories until you track the output or use an artifact-only check                         |
+| `npm run pack:check`                             | Dry-runs packaging for every npm workspace; narrow the selection if needed                                                                                                         |
 
 For reproducible releases, pin a published Workspace Tools CLI version or immutable commit rather than a moving branch.
 
@@ -101,12 +101,12 @@ For reproducible releases, pin a published Workspace Tools CLI version or immuta
 
 The **Release / Prepare Files PR** dispatch form forwards the following options to the upstream reusable workflow:
 
-| Input | Default | Purpose |
-| --- | --- | --- |
-| changesets-state | empty | Optional verified publication state and reviewed notes JSON |
-| changelog | false | Finalize existing Unreleased, reviewed and dependency notes |
-| changelog-from-git | false | Include package-scoped Git commit notes; implies changelog |
-| changelog-output | file | file, stdout (Markdown) or json (structured notes) |
+| Input              | Default | Purpose                                                     |
+| ------------------ | ------- | ----------------------------------------------------------- |
+| changesets-state   | empty   | Optional verified publication state and reviewed notes JSON |
+| changelog          | false   | Finalize existing Unreleased, reviewed and dependency notes |
+| changelog-from-git | false   | Include package-scoped Git commit notes; implies changelog  |
+| changelog-output   | file    | file, stdout (Markdown) or json (structured notes)          |
 
 Example settings for a preview without writing physical changelogs:
 

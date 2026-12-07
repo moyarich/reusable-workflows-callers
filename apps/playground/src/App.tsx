@@ -7,8 +7,14 @@ import { DocumentationPre } from "./Mermaid";
 
 function Pages() {
   const { pathname } = useLocation();
-  if (pathname === "/" && navigation[0]) return <Navigate to={navigation[0].path} replace />;
-  return <RegistryRoutes fallback={<p>Loading documentation…</p>} notFound={<h1>Page not found</h1>} />;
+  if (pathname === "/" && navigation[0])
+    return <Navigate to={navigation[0].path} replace />;
+  return (
+    <RegistryRoutes
+      fallback={<p>Loading documentation…</p>}
+      notFound={<h1>Page not found</h1>}
+    />
+  );
 }
 
 export function App() {
@@ -19,10 +25,16 @@ export function App() {
         <div className="layout">
           <aside>
             <nav aria-label="Documentation">
-              {navigation.map((page) => <NavLink key={page.path} to={page.path}>{page.title}</NavLink>)}
+              {navigation.map((page) => (
+                <NavLink key={page.path} to={page.path}>
+                  {page.title}
+                </NavLink>
+              ))}
             </nav>
           </aside>
-          <main><Pages /></main>
+          <main>
+            <Pages />
+          </main>
         </div>
       </MDXProvider>
     </HashRouter>
