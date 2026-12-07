@@ -115,6 +115,12 @@ repositories:
     profiles: [vscode]
   - name: moyarich/dev-toolkit
     profiles: [npm]
+    overrides:
+      .github/workflows/ci_npm-package-lint.yml:
+        jobs:
+          npm-package-lint:
+            with:
+              browser-only-packages: '["@moyarich/web-components"]'
   - name: moyarich/vscode-dev-toolkit
     profiles: [vscode]
   - name: moyarich/css-custom-properties
