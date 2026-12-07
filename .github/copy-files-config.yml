@@ -25,10 +25,17 @@ destination-directory: .github/workflows
 defaults:
   branch: main
   include: ["*.yml"]
-  exclude: ["publish*.yml", "ci_npm-package-lint.yml", "ci_npm-cross-platform.yml", "release-extension-assets.yml"]
+  exclude:
+    [
+      "publish*.yml",
+      "ci_npm-package-lint.yml",
+      "ci_npm-cross-platform.yml",
+      "release-extension-assets.yml",
+    ]
 profiles:
   npm:
-    include: [publish-npm.yml, ci_npm-package-lint.yml, ci_npm-cross-platform.yml]
+    include:
+      [publish-npm.yml, ci_npm-package-lint.yml, ci_npm-cross-platform.yml]
   vscode:
     include: [publish-vscode.yml, release-extension-assets.yml]
   browser:
