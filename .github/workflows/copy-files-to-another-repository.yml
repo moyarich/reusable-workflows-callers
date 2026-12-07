@@ -1,7 +1,7 @@
 name: Copy files to another repository
 run-name: >-
   Copy callers · ${{ inputs.repository == 'all' && 'all destinations' ||
-  inputs.repository }} · ${{ inputs.dry-run && 'preview' || (inputs.mode ==
+  inputs.repository }} · ${{ inputs.dry-run && 'dry-run=true' || (inputs.mode ==
   'pull-request' && 'open PRs' || 'update branches') }}
 
 on:
