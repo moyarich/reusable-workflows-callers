@@ -95,6 +95,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 # Never cancel an in-flight propagation, even if a second dispatch starts.
 concurrency:
