@@ -21,6 +21,7 @@ on:
         default: all
         options:
           - all
+          - moyarich/algorithm
           - moyarich/snippet-canvas
           - moyarich/css-layout-studio
           - moyarich/github_emulator
