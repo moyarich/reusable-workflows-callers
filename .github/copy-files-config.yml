@@ -41,6 +41,34 @@ profiles:
   browser:
     include: [publish-browser-extension.yml, release-extension-assets.yml]
 repositories:
+  - name: moyarich/algorithm
+    # Private documentation application, not a publishable npm package.
+    exclude:
+      - "publish*.yml"
+      - "release*.yml"
+      - "ci_npm-*.yml"
+      - "ci_playwright.yml"
+      - "ci_storybook.yml"
+      - "ci_prettier.yml"
+      - "ci.yml"
+      - "history-cleanup.yml"
+      - "sync-workflow-packages.yml"
+      - "upgrade-dependencies.yml"
+    overrides:
+      .github/workflows/ci_cli.yml:
+        on:
+          push:
+            paths:
+              - .github/workflows/ci_cli.yml
+              - src/**
+              - packages/**
+              - apps/**
+              - docs/**
+              - tests/**
+              - "**/*.{ts,tsx,js,jsx,mjs,cjs}"
+              - "**/{vite,vitest,eslint,tsconfig}*.{js,mjs,cjs,ts,json}"
+              - "package*.json"
+              - .npmrc
   - name: moyarich/snippet-canvas
   - name: moyarich/css-layout-studio
     # Root Vite application, not an apps/playground workspace.
