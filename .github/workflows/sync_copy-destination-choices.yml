@@ -42,26 +42,11 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Checkout central CLI
-        uses: actions/checkout@v7
-        with:
-          repository: moyarich/reusable-workflows
-          ref: main
-          path: central
-          persist-credentials: false
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-      - name: Install central workspace dependencies
-        working-directory: central
-        run: npm ci --include=optional --no-audit --no-fund
-      - name: Build workspace-tools package
-        working-directory: central
-        run: npm run build:workspace-tools
+      - name: Install Workspace Tools
+        uses: moyarich/reusable-workflows/actions/setup-workspace-tools@main
       - name: Synchronize destination choices
         run: >-
-          node central/packages/workspace-tools/dist/bin/workspace-tools.mjs sync-workflow-choices
+          workspace-tools sync-workflow-choices
           --source .github/copy-files-config.yml
           --values-path repositories
           --value-field name
@@ -71,7 +56,7 @@ jobs:
           --input repository
       - name: Synchronize canonical workflow choices
         run: >-
-          node central/packages/workspace-tools/dist/bin/workspace-tools.mjs copy-workflow-choices
+          workspace-tools copy-workflow-choices
           --config .github/copy-files-config.yml
           --source-directory .github/workflows
           --workflow .github/workflows/copy-files-to-another-repository.yml
