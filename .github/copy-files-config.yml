@@ -47,7 +47,6 @@ repositories:
       - "publish*.yml"
       - "release*.yml"
       - "ci_npm-*.yml"
-      - "ci_playwright.yml"
       - "ci_storybook.yml"
       - "ci_prettier.yml"
       - "ci.yml"
