@@ -170,13 +170,6 @@ repositories:
     profiles: [npm]
   - name: moyarich/job-application-autofill
     profiles: [npm]
-    # Root Vitest tests launch Playwright Chromium; install it in the CLI quality job.
-    overrides:
-      .github/workflows/ci_cli.yml:
-        jobs:
-          cli:
-            with:
-              setup-playwright-chromium: true
 # Per repository: include, exclude, and overrides are optional.
 # Source allow/ignore defines the candidate boundary. Each layer adjusts the source selection: defaults, then ordered profiles, then repository.
 # Includes add files and excludes remove them; later layers take precedence.
