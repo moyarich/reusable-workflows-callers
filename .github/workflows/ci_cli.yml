@@ -23,7 +23,7 @@ on:
       setup-playwright-chromium:
         description: Install Chromium and system dependencies for browser integration tests
         type: boolean
-        default: true
+        default: false
   workflow_dispatch:
     inputs:
       show-input-summary:
@@ -38,7 +38,7 @@ on:
       setup-playwright-chromium:
         description: Install Chromium and system dependencies for browser integration tests
         type: boolean
-        default: true
+        default: false
 concurrency:
   group: ci-cli-${{ github.repository }}-${{ github.workflow_ref }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -61,4 +61,4 @@ jobs:
     uses: moyarich/reusable-workflows/.github/workflows/reusable_ci_cli.yml@main
     with:
       checkout-sha: ${{ inputs.checkout-sha }}
-      setup-playwright-chromium: ${{ toJSON(inputs.setup-playwright-chromium) != 'false' }}
+      setup-playwright-chromium: ${{ inputs.setup-playwright-chromium == true }}
